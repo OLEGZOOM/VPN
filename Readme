@@ -1,0 +1,133 @@
+# Telegram VPN Bot (aiogram)
+
+This is a Telegram VPN bot built with **aiogram**, supporting user management, VPN configuration handling, payments, referral program, and multi-language interface.
+
+## Description
+
+The bot currently provides the following **functionalities**:
+
+- **User management**
+  - Registration with protocol selection
+  - Viewing personal VPN configurations
+  - Updating language preference
+  - Checking balance
+
+- **VPN configuration management**
+  - Adding, listing, and deleting configurations
+  - Deactivating configurations
+  - Supports multiple protocols and files
+
+- **Payments**
+  - Multiple payment methods (cards, cryptocurrency, SBP, Telegram, etc.)
+  - Option and price selection
+  - Payment confirmation and links
+
+- **Referral program**
+  - Invite friends via Telegram share link
+  - Track earnings (placeholder, can be integrated with backend)
+  - View referral info and withdrawal options
+
+- **Multilingual support**
+  - Translation middleware (`I18nMiddleware`)
+  - Dynamic reply and inline keyboards based on selected language
+  - Easy addition of new languages via YAML files
+
+- **Bot menus**
+  - Main menu with buttons for balance, registration, payments, user list, other operations
+  - Inline keyboards for information sections, payment flows, and referral program
+
+- **Info menus**
+  - Display structured information sections with "back" buttons
+  - Fully translatable content
+
+## Tech Stack
+
+- Python 3.11+
+- [aiogram](https://docs.aiogram.dev/) — Telegram Bot API framework
+- [aiosqlite](https://aiosqlite.omnilib.dev/) — async SQLite integration
+- [python-dotenv](https://pypi.org/project/python-dotenv/) — environment variable management
+- YAML — for translation files
+
+## Project Structure
+
+```
+
+├─ common/
+│  ├─ i18n/
+│  │  ├─ locales/        # YAML translation files
+│  │  ├─ translator.py    # Translator class
+│  │  └─ middleware.py    # I18nMiddleware
+├─ features/
+│  ├─ start/
+│  ├─ language/
+│  ├─ contact_us/
+│  ├─ get_menu/
+│  ├─ referral_program/
+│  ├─ menu/
+│  │  └─ parent_menu_router.py
+│  ├─ registration/
+│  ├─ user_list/
+│  ├─ payments/
+│  └─ info/
+├─ models/
+│  ├─ initialization_repository.py
+│  ├─ user_repository.py
+│  └─ vpn_repository.py
+├─ db/                   # SQLite database storage
+├─ main.py               # Bot entry point
+└─ .env                  # Bot token and environment variables
+
+````
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Create a `.env` file with your bot token:
+
+```
+TOKEN=YOUR_TELEGRAM_BOT_TOKEN
+```
+
+3. Run the bot:
+
+```bash
+python app.py
+```
+
+## Usage
+
+* `/start` — start interaction with the bot
+* `/get_menu` — show main menu
+* `/choose_language` — select preferred language
+* `/contact_us` — view contact information
+* `/referral_program` — referral program info
+* Reply keyboard buttons allow access to:
+
+  * Balance
+  * Registration / VPN config
+  * Payments
+  * User VPN list
+  * Other operations / Info sections
+
+## Notes
+
+* All interactions are handled asynchronously with `aiogram`.
+* The database is **SQLite**, stored locally in `db/db.sqlite3`.
+* Translations are stored in `common/i18n/locales/*.yml`.
+* Payment and referral logic is currently **UI-only**, can be extended with backend API.
+
+## Status
+
+🚧 Early development — UI and basic bot logic implemented, backend integration pending.
+
+## Future Plans
+
+* Integrate real VPN management and server control
+* Add user subscriptions and payment verification
+* Connect referral program to real analytics and earnings
+* Expand info sections and multilingual support
